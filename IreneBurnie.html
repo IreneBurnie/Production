@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Sound Lab | Music 2</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f0f0; }
+        .section { background: white; padding: 20px; margin: 10px 0; border-radius: 10px; }
+        .term-card { background: #e6e6fa; padding: 10px; margin: 5px; border-radius: 5px; }
+        .quiz-option { background: #e9ecef; padding: 10px; margin: 5px; cursor: pointer; }
+        .correct { background: #d4edda; }
+        .incorrect { background: #f8d7da; }
+        .tutorial-step { background: #f8f9fa; padding: 15px; margin: 10px 0; border-left: 4px solid #6f42c1; }
+    </style>
+</head>
+<body>
+    <div class="section" style="background: #e6f3ff;">
+        <h1>👋 From Mrs. Burnie</h1>
+        <p><em>"Technology is your modern orchestra! Learn to conduct it with purpose and creativity."</em></p>
+    </div>
+
+    <div class="section">
+        <h1>💻 Digital Sound Lab</h1>
+        <p>Experiment with digital effects and tone color manipulation.</p>
+    </div>
+
+    <div class="section">
+        <h2>Digital Audio Terminology</h2>
+        <div class="term-card"><strong>DAW (Digital Audio Workstation):</strong> Software for recording, editing, and producing audio</div>
+        <div class="term-card"><strong>Reverb:</strong> Simulates acoustic space and reflections</div>
+        <div class="term-card"><strong>Delay:</strong> Creates echoes by repeating the sound</div>
+        <div class="term-card"><strong>EQ (Equalization):</strong> Adjusts frequency balance</div>
+        <div class="term-card"><strong>MIDI:</strong> Digital protocol for musical performance data</div>
+        <div class="term-card"><strong>Tone Colour/Timbre:</strong> The unique quality of a sound</div>
+        <div class="term-card"><strong>Texture:</strong> Layers and relationships between musical lines</div>
+    </div>
+
+    <div class="section">
+        <h2>GarageBand Basics</h2>
+        <div class="tutorial-step">
+            <strong>Step 1:</strong> Create New Project → Choose "Empty Project"
+        </div>
+        <div class="tutorial-step">
+            <strong>Step 2:</strong> Add tracks: Click "+" → Software Instrument (for MIDI) or Audio (for recording)
+        </div>
+        <div class="tutorial-step">
+            <strong>Step 3:</strong> Record: Click red record button and play
+        </div>
+        <div class="tutorial-step">
+            <strong>Step 4:</strong> Add Effects: Click track → Smart Controls → Add Reverb/Delay
+        </div>
+        <div class="tutorial-step">
+            <strong>Step 5:</strong> Export: Share → Export Song to Disk
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>MuseScore Basics</h2>
+        <div class="tutorial-step">
+            <strong>Step 1:</strong> Create New Score: Choose instruments and key signature
+        </div>
+        <div class="tutorial-step">
+            <strong>Step 2:</strong> Enter Notes: Press N → Click on staff or use computer keyboard
+        </div>
+        <div class="tutorial-step">
+            <strong>Step 3:</strong> Add Dynamics: Press Z → Dynamics palette
+        </div>
+        <div class="tutorial-step">
+            <strong>Step 4:</strong> Playback: Press Spacebar to hear your score
+        </div>
+        <div class="tutorial-step">
+            <strong>Step 5:</strong> Export: File → Export as PDF or Audio
+        </div>
+    </div>
+
+    <div class="section interactive">
+        <h2>Digital Music Quiz</h2>
+        <div id="quiz-container">
+            <p><strong>Question 1:</strong> What does DAW stand for?</p>
+            <div class="quiz-option" onclick="checkAnswer(this, 'Digital Audio Workstation')">Digital Audio Workstation</div>
+            <div class="quiz-option" onclick="checkAnswer(this, 'Digital Audio Waves')">Digital Audio Waves</div>
+            <div class="quiz-option" onclick="checkAnswer(this, 'Desktop Audio Workshop')">Desktop Audio Workshop</div>
+
+            <p><strong>Question 2:</strong> Which effect simulates acoustic space?</p>
+            <div class="quiz-option" onclick="checkAnswer(this, 'Reverb')">Reverb</div>
+            <div class="quiz-option" onclick="checkAnswer(this, 'Delay')">Delay</div>
+            <div class="quiz-option" onclick="checkAnswer(this, 'EQ')">EQ</div>
+
+            <p><strong>Question 3:</strong> What is the main purpose of MIDI?</p>
+            <div class="quiz-option" onclick="checkAnswer(this, 'To transmit performance data')">To transmit performance data</div>
+            <div class="quiz-option" onclick="checkAnswer(this, 'To record audio')">To record audio</div>
+            <div class="quiz-option" onclick="checkAnswer(this, 'To create reverb effects')">To create reverb effects</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Resources</h2>
+        <button onclick="window.open('https://www.youtube.com/watch?v=qMg0boyByj8')">William Barton - Digital Didgeridoo</button>
+        <button onclick="window.open('https://www.youtube.com/watch?v=9yEs8YND-LU')">Brett Dean - Electronic Elements</button>
+        <button onclick="window.open('https://www.musescore.org')">Download MuseScore (Free)</button>
+    </div>
+
+    <script>
+        function checkAnswer(element, correctAnswer) {
+            const userAnswer = element.textContent;
+            const allOptions = element.parentElement.querySelectorAll('.quiz-option');
+            
+            allOptions.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+                if (opt.textContent === correctAnswer) {
+                    opt.classList.add('correct');
+                }
+            });
+            
+            if (element.textContent !== correctAnswer) {
+                element.classList.add('incorrect');
+            }
+        }
+    </script>
+</body>
+</html>
